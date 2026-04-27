@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SpamScope</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>SpamScope</h1>
+      <label class="switch">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <span class="stat-label">Hidden</span>
+        <span class="stat-value" id="stat-hidden">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Flagged</span>
+        <span class="stat-value" id="stat-warned">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Scanned</span>
+        <span class="stat-value" id="stat-scanned">0</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Platforms</h2>
+      <label class="row">
+        <span>YouTube</span>
+        <input type="checkbox" id="toggle-yt" />
+      </label>
+      <label class="row">
+        <span>Instagram</span>
+        <input type="checkbox" id="toggle-ig" />
+      </label>
+    </section>
+
+    <section class="section">
+      <h2>Backend</h2>
+      <input type="url" id="backend-url" placeholder="http://localhost:5001" />
+      <button id="save-backend" class="primary">Save</button>
+      <p id="backend-status" class="hint"></p>
+    </section>
+
+    <footer class="footer">
+      <button id="reset-stats" class="ghost">Reset stats</button>
+    </footer>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

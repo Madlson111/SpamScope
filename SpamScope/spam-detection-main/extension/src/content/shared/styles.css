@@ -1,0 +1,63 @@
+.spamscope-hidden {
+  display: none !important;
+}
+
+.spamscope-placeholder {
+  display: block;
+  padding: 8px 12px;
+  margin: 6px 0;
+  font: 12px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #a0a0a8;
+  background: rgba(120, 120, 128, 0.1);
+  border-left: 3px solid #8f4eff;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+.spamscope-placeholder:hover {
+  color: #d0d0d8;
+  background: rgba(120, 120, 128, 0.16);
+}
+.spamscope-placeholder[data-reason]::after {
+  content: attr(data-reason);
+  display: block;
+  margin-top: 4px;
+  color: #7a7a82;
+  font-size: 11px;
+}
+
+.spamscope-warn {
+  position: relative;
+}
+.spamscope-warn > .spamscope-warn-body {
+  filter: blur(6px);
+  transition: filter 0.2s ease;
+  pointer-events: none;
+  user-select: none;
+}
+.spamscope-warn.spamscope-revealed > .spamscope-warn-body {
+  filter: none;
+  pointer-events: auto;
+  user-select: auto;
+}
+.spamscope-warn-banner {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  margin: 4px 0;
+  font: 12px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #fff;
+  background: linear-gradient(90deg, #b45309, #d97706);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.spamscope-warn-banner::before {
+  content: "⚠";
+  font-size: 14px;
+}
+.spamscope-warn-banner-action {
+  margin-left: auto;
+  font-weight: 600;
+  text-decoration: underline;
+}

@@ -1,0 +1,43 @@
+%% Анализ спама: вставь весь файл в https://mermaid.live (или в блок ```mermaid в GitHub / Notion)
+%% Понятные названия шагов; id моделей — на узлах классификации; отдельный блок — «что это за модели»
+
+flowchart TB
+  subgraph ingest["Данные (без ML)"]
+    A([Старт: URL поста / видео]) --> B[Определение платформы]
+    B --> C[Загрузка комментариев<br/><span style="font-size:11px;opacity:0.75">YouTube API · Apify · mock</span>]
+  end
+
+  subgraph ml["Классификация: каждый комментарий по очереди"]
+    C --> HF["Вызовы Hugging Face Inference<br/><span style="font-size:11px;opacity:0.75">classifyComments — цикл по комментариям, до 3 запросов на текст</span>"]
+    HF --> D["Шаг 1: спам или нет<br/><span style="font-size:11px;opacity:0.75">zero-shot · HF_SPAM_MODEL</span>"]
+    HF -.->|ошибка API / таймаут| R["Запасной режим<br/><span style="font-size:11px;opacity:0.75">heuristicFallback — без ML</span>"]
+    D --> E{Спам?}
+    E -->|нет| F["Шаг 2a: тональность<br/><span style="font-size:11px;opacity:0.75">text-classification · HF_SENTIMENT_MODEL</span>"]
+    E -->|да| G["Шаг 2b: тип спама<br/><span style="font-size:11px;opacity:0.75">zero-shot · HF_SPAM_CATEGORY_MODEL</span>"]
+    F --> H[Итог по комментарию<br/><span style="font-size:11px;opacity:0.75">не спам + sentiment</span>]
+    G --> I[Итог по комментарию<br/><span style="font-size:11px;opacity:0.75">спам + категория</span>]
+  end
+
+  subgraph models_explained["Про сами модели (простыми словами)"]
+    direction TB
+    M_DEBERTA["MoritzLaurer/mDeBERTa-v3-base-mnli-xnli — mDeBERTa, дообучен на MNLI/XNLI.<br/>Zero-shot: сами задаём метки (spam / not spam и 4 типа спама).<br/>Не учили на нашем датасете; многоязычность, в т.ч. русский."]
+    M_SENT["cardiffnlp/twitter-xlm-roberta-base-sentiment — XLM-RoBERTa на твитах, 3 класса тональности.<br/>Только для «не спам»: отдельно оцениваем настроение аудитории."]
+    M_ENV[".env: HF_SPAM_MODEL, HF_SPAM_CATEGORY_MODEL, HF_SENTIMENT_MODEL,<br/>HF_SPAM_THRESHOLD (порог spam, по умолчанию 0.65); таймаут HF ~20 с."]
+  end
+
+  D -.->|тип| M_DEBERTA
+  G -.->|тип| M_DEBERTA
+  F -.->|тип| M_SENT
+  HF -.->|конфиг| M_ENV
+
+  subgraph post["После всех комментариев"]
+    J["Правила поверх моделей (emoji / бот-цепочки)<br/><span style="font-size:11px;opacity:0.75">applyBotChainSpamOverride · не нейросеть</span>"]
+    K["Сводка метрик<br/><span style="font-size:11px;opacity:0.75">доли спама, категории, таймлайн, топ спамеров, sentiment</span>"]
+    L([Результат в API / кэш MongoDB])
+    H --> J
+    I --> J
+    J --> K
+    K --> L
+  end
+
+  R --> J

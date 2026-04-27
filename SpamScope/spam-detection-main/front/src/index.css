@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .light {
+    --bg-primary: 255 255 255;
+    --bg-secondary: 248 250 252;
+    --bg-tertiary: 241 245 249;
+    --bg-card: 255 255 255;
+    --bg-hover: 241 245 249;
+    --bg-input: 255 255 255;
+    --bg-overlay: 248 250 252;
+
+    --text-primary: 15 23 42;
+    --text-secondary: 71 85 105;
+    --text-tertiary: 100 116 139;
+    --text-muted: 148 163 184;
+
+    --border-primary: 226 232 240;
+    --border-secondary: 241 245 249;
+
+    --accent: 14 165 233;
+    --accent-hover: 2 132 199;
+    --accent-soft: 224 242 254;
+    --accent-fg: 255 255 255;
+
+    --danger: 239 68 68;
+    --danger-soft: 254 226 226;
+    --safe: 34 197 94;
+    --safe-soft: 220 252 231;
+    --warning: 245 158 11;
+    --warning-soft: 254 243 199;
+    --purple: 139 92 246;
+
+    --ring: 14 165 233;
+    --shadow: 0 0 0 / 0.05;
+  }
+
+  .dark {
+    --bg-primary: 10 10 18;
+    --bg-secondary: 15 15 25;
+    --bg-tertiary: 22 22 35;
+    --bg-card: 18 18 30;
+    --bg-hover: 30 30 45;
+    --bg-input: 22 22 35;
+    --bg-overlay: 15 15 25;
+
+    --text-primary: 226 232 240;
+    --text-secondary: 148 163 184;
+    --text-tertiary: 100 116 139;
+    --text-muted: 71 85 105;
+
+    --border-primary: 45 45 65;
+    --border-secondary: 35 35 50;
+
+    --accent: 56 189 248;
+    --accent-hover: 14 165 233;
+    --accent-soft: 12 74 110;
+    --accent-fg: 15 23 42;
+
+    --danger: 248 113 113;
+    --danger-soft: 127 29 29;
+    --safe: 74 222 128;
+    --safe-soft: 20 83 45;
+    --warning: 251 191 36;
+    --warning-soft: 113 63 18;
+    --purple: 167 139 250;
+
+    --ring: 56 189 248;
+    --shadow: 0 0 0 / 0.3;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: rgb(var(--bg-primary));
+    font-family: 'Outfit', system-ui, sans-serif;
+    color: rgb(var(--text-primary));
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .font-mono {
+    font-family: 'DM Mono', monospace;
+  }
+}
+
+@layer components {
+  .theme-card {
+    background: rgb(var(--bg-card));
+    border: 1px solid rgb(var(--border-primary));
+  }
+
+  .theme-card-hover:hover {
+    background: rgb(var(--bg-hover));
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--text-muted));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--text-tertiary));
+}
